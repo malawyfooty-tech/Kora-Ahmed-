@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حجز كورة الصحاب ⚽</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0b1120;
+            --card-bg: #1e293b;
+            --card-border: #334155;
+            --primary: #10b981;
+            --primary-hover: #059669;
+            --danger: #ef4444;
+            --danger-bg: rgba(239, 68, 68, 0.12);
+            --success: #22c55e;
+            --success-bg: rgba(34, 197, 94, 0.12);
+            --vf-red: #e60000;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 16px;
+            background-image: radial-gradient(circle at top right, rgba(16, 185, 129, 0.08), transparent 40%),
+                              radial-gradient(circle at bottom left, rgba(59, 130, 246, 0.08), transparent 40%);
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--card-bg);
+            padding: 16px 20px;
+            border-radius: 16px;
+            border: 1px solid var(--card-border);
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .header-title h1 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .live-badge {
+            font-size: 0.72rem;
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            padding: 2px 8px;
+            border-radius: 99px;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .live-dot {
+            width: 7px;
+            height: 7px;
+            background: #10b981;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(1.2); }
+        }
+
+        .btn {
+            padding: 8px 14px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-admin {
+            background: #334155;
+            color: #f8fafc;
+            border: 1px solid #475569;
+        }
+        .btn-admin:hover { background: #475569; }
+        .btn-admin.unlocked {
+            background: rgba(245, 158, 11, 0.2);
+            color: #fbbf24;
+            border-color: #f59e0b;
+        }
+
+        /* Match Info Card */
+        .match-card {
+            background: linear-gradient(145deg, #1e293b, #162032);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.3);
+        }
+
+        .match-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        @media (min-width: 600px) {
+            .match-grid { grid-template-columns: repeat(4, 1fr); }
+        }
+
+        .info-box {
+            background: rgba(15, 23, 42, 0.6);
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.05);
+            text-align: center;
+        }
+
+        .info-label {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .info-val {
+            font-size: 1rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        /* Vodafone Cash Box */
+        .vf-box {
+            background: linear-gradient(135deg, rgba(230, 0, 0, 0.18), rgba(153, 0, 0, 0.1));
+            border: 1px solid rgba(230, 0, 0, 0.45);
+            border-radius: 14px;
+            padding: 14px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .vf-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .vf-title {
+            font-size: 0.85rem;
+            color: #fca5a5;
+            font-weight: 700;
+        }
+
+        .vf-number {
+            font-size: 1.35rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            color: #fff;
+            direction: ltr;
+            text-align: right;
+        }
+
+        .btn-copy {
+            background: var(--vf-red);
+            color: white;
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-weight: 800;
+        }
+        .btn-copy:hover { background: #cc0000; }
+
+        /* Progress Bar */
+        .progress-section {
+            margin-top: 16px;
+        }
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.88rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .progress-bar-bg {
+            height: 10px;
+            background: #0f172a;
+            border-radius: 99px;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #10b981, #34d399);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        /* Booking Form */
+        .booking-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 16px;
+        }
+
+        .booking-card h2 {
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            font-weight: 800;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .input-field {
+            flex: 1;
+            min-width: 180px;
+            background: #0f172a;
+            border: 1px solid #334155;
+            color: #fff;
+            padding: 11px 14px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            outline: none;
+        }
+        .input-field:focus { border-color: var(--primary); }
+
+        .btn-book {
+            background: var(--primary);
+            color: #06281e;
+            padding: 11px 22px;
+            font-size: 0.95rem;
+            font-weight: 800;
+        }
+        .btn-book:hover { background: var(--primary-hover); color: #fff; }
+
+        /* Action Bar */
+        .actions-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-whatsapp {
+            background: #25d366;
+            color: #052e16;
+            flex: 1;
+            justify-content: center;
+        }
+        .btn-whatsapp:hover { background: #20bd5a; }
+
+        .btn-teams {
+            background: #3b82f6;
+            color: #fff;
+            flex: 1;
+            justify-content: center;
+        }
+        .btn-teams:hover { background: #2563eb; }
+
+        /* Players List */
+        .list-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 18px;
+        }
+
+        .list-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .legend {
+            display: flex;
+            gap: 12px;
+            font-size: 0.8rem;
+        }
+        .legend span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .dot-green { width: 10px; height: 10px; border-radius: 50%; background: var(--success); }
+        .dot-red { width: 10px; height: 10px; border-radius: 50%; background: var(--danger); }
+
+        .player-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 14px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            border: 1px solid transparent;
+            transition: all 0.2s;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .player-item.paid {
+            background: var(--success-bg);
+            border-color: rgba(34, 197, 94, 0.35);
+        }
+
+        .player-item.pending {
+            background: var(--danger-bg);
+            border-color: rgba(239, 68, 68, 0.35);
+        }
+
+        .player-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .player-num {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.85rem;
+        }
+
+        .player-name {
+            font-weight: 800;
+            font-size: 1rem;
+        }
+
+        .player-pos {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            background: rgba(0,0,0,0.25);
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        .player-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .badge-paid {
+            background: rgba(34, 197, 94, 0.2);
+            color: #4ade80;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .badge-pending {
+            background: rgba(239, 68, 68, 0.2);
+            color: #f87171;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .btn-confirm {
+            background: var(--success);
+            color: #052e16;
+            padding: 5px 10px;
+            font-size: 0.78rem;
+            border-radius: 8px;
+        }
+        .btn-unconfirm {
+            background: #475569;
+            color: #fff;
+            padding: 5px 10px;
+            font-size: 0.78rem;
+            border-radius: 8px;
+        }
+        .btn-del {
+            background: rgba(239, 68, 68, 0.25);
+            color: #fca5a5;
+            padding: 5px 9px;
+            font-size: 0.8rem;
+            border-radius: 8px;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.75);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 100;
+        }
+        .modal-overlay.active { display: flex; }
+
+        .modal-box {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            padding: 22px;
+            width: 100%;
+            max-width: 460px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-box h3 {
+            margin-bottom: 14px;
+            font-size: 1.15rem;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+        .form-group input {
+            width: 100%;
+            background: #0f172a;
+            border: 1px solid #334155;
+            color: #fff;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 0.92rem;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .teams-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 12px;
+        }
+        .team-col {
+            background: #0f172a;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid #334155;
+        }
+        .team-col h4 {
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            text-align: center;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #1e293b;
+        }
+        .team-col ul {
+            list-style: none;
+            font-size: 0.88rem;
+        }
+        .team-col li {
+            padding: 4px 0;
+            border-bottom: 1px dashed rgba(255,255,255,0.06);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #10b981;
+            color: #06281e;
+            padding: 10px 20px;
+            border-radius: 99px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+            display: none;
+            z-index: 200;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Header -->
+    <div class="header">
+        <div class="header-title">
+            <h1>⚽ حجز كورة الصحاب</h1>
+            <span class="live-badge" id="syncBadge"><span class="live-dot"></span> متصل لحظياً</span>
+        </div>
+        <div style="display: flex; gap: 8px;">
+            <button class="btn btn-admin" id="adminBtn" onclick="handleAdminClick()">🔒 دخول المنظم</button>
+            <button class="btn btn-admin" id="settingsBtn" style="display:none;" onclick="openSettings()">⚙️ الإعدادات</button>
+        </div>
+    </div>
+
+    <!-- Match Card -->
+    <div class="match-card">
+        <div class="match-grid">
+            <div class="info-box">
+                <div class="info-label">🏟️ الملعب</div>
+                <div class="info-val" id="dispStadium">ملعب السداسي</div>
+            </div>
+            <div class="info-box">
+                <div class="info-label">📅 الموعد</div>
+                <div class="info-val" id="dispTime">الخميس 9:00 م</div>
+            </div>
+            <div class="info-box">
+                <div class="info-label">💰 القطة للفرد</div>
+                <div class="info-val" id="dispPrice">20 جنيه</div>
+            </div>
+            <div class="info-box">
+                <div class="info-label">👥 العدد المطلوب</div>
+                <div class="info-val" id="dispMax">14 لاعب</div>
+            </div>
+        </div>
+
+        <!-- Vodafone Cash -->
+        <div class="vf-box">
+            <div class="vf-info">
+                <span class="vf-title">📲 التحويل فودافون كاش لتأكيد الحجز:</span>
+                <span class="vf-number" id="dispVfNumber">01097992192</span>
+            </div>
+            <button class="btn btn-copy" onclick="copyVfNumber()">📋 نسخ الرقم</button>
+        </div>
+
+        <!-- Progress -->
+        <div class="progress-section">
+            <div class="progress-header">
+                <span>الحضور المسجل: <strong id="countRegistered">0</strong> / <span id="countMax">14</span></span>
+                <span style="color: #4ade80;">المؤكدين (دفعوا): <strong id="countPaid">0</strong></span>
+            </div>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="progressBar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Form -->
+    <div class="booking-card">
+        <h2>✍️ احجز مكانك في الماتش</h2>
+        <form class="form-row" onsubmit="addPlayer(event)">
+            <input type="text" id="playerName" class="input-field" placeholder="اكتب اسمك هنا..." required>
+            <select id="playerPos" class="input-field" style="max-width: 150px;">
+                <option value="لاعب">⚽ لاعب</option>
+                <option value="حارس مرمى">🧤 حارس مرمى</option>
+                <option value="دفاع">🛡️ دفاع</option>
+                <option value="هجوم">⚡ هجوم</option>
+            </select>
+            <button type="submit" class="btn btn-book">تأكيد الحجز</button>
+        </form>
+    </div>
+
+    <!-- Actions -->
+    <div class="actions-bar">
+        <button class="btn btn-whatsapp" onclick="shareWhatsApp()">💬 مشاركة القائمة على واتساب</button>
+        <button class="btn btn-teams" onclick="generateTeams()">🎲 تقسيمة عشوائية (فريقين)</button>
+    </div>
+
+    <!-- Players List -->
+    <div class="list-card">
+        <div class="list-header">
+            <h3 style="font-size: 1.05rem;">📋 قائمة اللاعبين</h3>
+            <div class="legend">
+                <span><i class="dot-green"></i> مؤكد (دفع)</span>
+                <span><i class="dot-red"></i> في الانتظار</span>
+            </div>
+        </div>
+        <div id="playersList"></div>
+    </div>
+</div>
+
+<!-- Admin PIN Modal -->
+<div class="modal-overlay" id="pinModal">
+    <div class="modal-box">
+        <h3 id="pinModalTitle">🔐 دخول المنظم (الكابتن)</h3>
+        <p id="pinModalDesc" style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;">
+            أدخل الرمز السري للتحكم في الإعدادات وتأكيد الدفع:
+        </p>
+        <div class="form-group">
+            <input type="password" id="pinInput" placeholder="أدخل الرمز السري (PIN)" maxlength="10">
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-admin" onclick="closeModal('pinModal')">إلغاء</button>
+            <button class="btn btn-book" onclick="submitPin()">دخول</button>
+        </div>
+    </div>
+</div>
+
+<!-- Settings Modal -->
+<div class="modal-overlay" id="settingsModal">
+    <div class="modal-box">
+        <h3>⚙️ إعدادات الماتش (للمنظم فقط)</h3>
+        <div class="form-group">
+            <label>اسم الملعب</label>
+            <input type="text" id="setStadium">
+        </div>
+        <div class="form-group">
+            <label>موعد الماتش</label>
+            <input type="text" id="setTime">
+        </div>
+        <div class="form-group">
+            <label>قيمة القطة للفرد (بالجنيه)</label>
+            <input type="number" id="setPrice">
+        </div>
+        <div class="form-group">
+            <label>العدد المطلوب للاعبين (14 أو أكثر)</label>
+            <input type="number" id="setMax" min="2">
+        </div>
+        <div class="form-group">
+            <label>رقم فودافون كاش</label>
+            <input type="text" id="setVf">
+        </div>
+        <div class="form-group">
+            <label>🔗 رابط Firebase Realtime Database (اختياري للمزامنة الدائمة)</label>
+            <input type="url" id="setDbUrl" placeholder="https://your-project.firebaseio.com">
+        </div>
+        <div class="form-group">
+            <label>تغيير الرمز السري للمنظم (اتركه فارغاً للإبقاء على الحالي)</label>
+            <input type="password" id="setNewPin" placeholder="رمز سري جديد">
+        </div>
+        <div style="margin-top: 10px;">
+            <button class="btn btn-del" style="width: 100%; justify-content: center;" onclick="clearAllPlayers()">🗑️ مسح كل اللاعبين (ماتش جديد)</button>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-admin" onclick="closeModal('settingsModal')">إغلاق</button>
+            <button class="btn btn-book" onclick="saveSettings()">حفظ التعديلات</button>
+        </div>
+    </div>
+</div>
+
+<!-- Teams Modal -->
+<div class="modal-overlay" id="teamsModal">
+    <div class="modal-box">
+        <h3>⚽ تقسيمة الفريقين</h3>
+        <div class="teams-grid">
+            <div class="team-col">
+                <h4 style="color: #f87171;">🔴 الفريق الأحمر</h4>
+                <ul id="teamRedList"></ul>
+            </div>
+            <div class="team-col">
+                <h4 style="color: #60a5fa;">🔵 الفريق الأزرق</h4>
+                <ul id="teamBlueList"></ul>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-teams" onclick="generateTeams()">🔄 إعادة التقسيم</button>
+            <button class="btn btn-admin" onclick="closeModal('teamsModal')">إغلاق</button>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+    const DEFAULT_STATE = {
+        stadium: "ملعب السداسي",
+        time: "الخميس 9:00 م",
+        price: 20,
+        maxPlayers: 14,
+        vfNumber: "01097992192",
+        adminPin: "",
+        dbUrl: "",
+        players: []
+    };
+
+    let state = JSON.parse(localStorage.getItem('kora_match_state_v3')) || { ...DEFAULT_STATE };
+    let isAdmin = false;
+    let syncInterval = null;
+
+    function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.style.display = 'block';
+        setTimeout(() => { t.style.display = 'none'; }, 2600);
+    }
+
+    function saveLocal() {
+        localStorage.setItem('kora_match_state_v3', JSON.stringify(state));
+    }
+
+    async function pushToCloud() {
+        saveLocal();
+        if (state.dbUrl) {
+            try {
+                const cleanUrl = state.dbUrl.replace(/\/$/, '') + '/kora_match.json';
+                await fetch(cleanUrl, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(state)
+                });
+            } catch (e) {
+                console.error("Cloud sync error:", e);
+            }
+        }
+    }
+
+    async function pullFromCloud() {
+        if (!state.dbUrl) return;
+        try {
+            const cleanUrl = state.dbUrl.replace(/\/$/, '') + '/kora_match.json';
+            const res = await fetch(cleanUrl);
+            const data = await res.json();
+            if (data && typeof data === 'object') {
+                const currentDbUrl = state.dbUrl;
+                state = { ...DEFAULT_STATE, ...data, dbUrl: currentDbUrl };
+                if (!Array.isArray(state.players)) state.players = [];
+                saveLocal();
+                render();
+            }
+        } catch (e) {
+            console.error("Pull error:", e);
+        }
+    }
+
+    function startSyncLoop() {
+        if (syncInterval) clearInterval(syncInterval);
+        if (state.dbUrl) {
+            pullFromCloud();
+            syncInterval = setInterval(pullFromCloud, 4000);
+        }
+    }
+
+    function render() {
+        document.getElementById('dispStadium').textContent = state.stadium;
+        document.getElementById('dispTime').textContent = state.time;
+        document.getElementById('dispPrice').textContent = state.price + " جنيه";
+        document.getElementById('dispMax').textContent = state.maxPlayers + " لاعب";
+        document.getElementById('dispVfNumber').textContent = state.vfNumber;
+        document.getElementById('countMax').textContent = state.maxPlayers;
+
+        const total = state.players.length;
+        const paidCount = state.players.filter(p => p.paid).length;
+        document.getElementById('countRegistered').textContent = total;
+        document.getElementById('countPaid').textContent = paidCount;
+
+        const pct = Math.min(100, Math.round((total / state.maxPlayers) * 100));
+        document.getElementById('progressBar').style.width = pct + "%";
+
+        const adminBtn = document.getElementById('adminBtn');
+        const settingsBtn = document.getElementById('settingsBtn');
+        if (isAdmin) {
+            adminBtn.textContent = "🔓 خروج المنظم";
+            adminBtn.classList.add('unlocked');
+            settingsBtn.style.display = "inline-flex";
+        } else {
+            adminBtn.textContent = "🔒 دخول المنظم";
+            adminBtn.classList.remove('unlocked');
+            settingsBtn.style.display = "none";
+        }
+
+        const listEl = document.getElementById('playersList');
+        if (state.players.length === 0) {
+            listEl.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:20px;">مفيش حد حجز لسه.. كن أول واحد يحجز مكانك! ⚽</p>`;
+            return;
+        }
+
+        listEl.innerHTML = state.players.map((p, idx) => {
+            const isExtra = idx >= state.maxPlayers;
+            const statusClass = p.paid ? 'paid' : 'pending';
+            const badgeHtml = p.paid
+                ? `<span class="badge-paid">✅ تم التأكيد</span>`
+                : `<span class="badge-pending">⏳ في الانتظار</span>`;
+
+            let adminControls = '';
+            if (isAdmin) {
+                const toggleBtn = p.paid
+                    ? `<button class="btn btn-unconfirm" onclick="togglePaid(${p.id})">إلغاء التأكيد</button>`
+                    : `<button class="btn btn-confirm" onclick="togglePaid(${p.id})">تأكيد الدفع ✔</button>`;
+                adminControls = `${toggleBtn} <button class="btn btn-del" onclick="removePlayer(${p.id})">✖</button>`;
+            }
+
+            return `
+                <div class="player-item ${statusClass}">
+                    <div class="player-info">
+                        <div class="player-num">${idx + 1}</div>
+                        <div>
+                            <div class="player-name">${escapeHtml(p.name)} ${isExtra ? '<span style="font-size:0.72rem; color:#fbbf24;">(احتياطي)</span>' : ''}</div>
+                            <span class="player-pos">${escapeHtml(p.pos)}</span>
+                        </div>
+                    </div>
+                    <div class="player-status">
+                        ${badgeHtml}
+                        ${adminControls}
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function escapeHtml(str) {
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+    }
+
+    function addPlayer(e) {
+        e.preventDefault();
+        const nameInput = document.getElementById('playerName');
+        const posInput = document.getElementById('playerPos');
+        const name = nameInput.value.trim();
+        if (!name) return;
+
+        state.players.push({
+            id: Date.now(),
+            name: name,
+            pos: posInput.value,
+            paid: false
+        });
+
+        nameInput.value = '';
+        render();
+        pushToCloud();
+        showToast("تم تسجيل اسمك! حول " + state.price + " ج فودافون كاش للتأكيد");
+    }
+
+    function togglePaid(id) {
+        if (!isAdmin) return;
+        const player = state.players.find(p => p.id === id);
+        if (player) {
+            player.paid = !player.paid;
+            render();
+            pushToCloud();
+            showToast(player.paid ? "تم تأكيد الدفع باللون الأخضر ✅" : "تمت الإعادة لقيد الانتظار");
+        }
+    }
+
+    function removePlayer(id) {
+        if (!isAdmin) return;
+        state.players = state.players.filter(p => p.id !== id);
+        render();
+        pushToCloud();
+        showToast("تم حذف اللاعب");
+    }
+
+    function clearAllPlayers() {
+        if (!isAdmin) return;
+        if (confirm("هل أنت متأكد من مسح كل الأسماء لبدء حجز جديد؟")) {
+            state.players = [];
+            render();
+            pushToCloud();
+            closeModal('settingsModal');
+            showToast("تم تفريغ القائمة لماتش جديد ⚽");
+        }
+    }
+
+    function copyVfNumber() {
+        navigator.clipboard.writeText(state.vfNumber).then(() => {
+            showToast("تم نسخ رقم فودافون كاش: " + state.vfNumber);
+        });
+    }
+
+    function handleAdminClick() {
+        if (isAdmin) {
+            isAdmin = false;
+            render();
+            showToast("تم تسجيل خروج المنظم");
+            return;
+        }
+        const title = document.getElementById('pinModalTitle');
+        const desc = document.getElementById('pinModalDesc');
+        document.getElementById('pinInput').value = '';
+
+        if (!state.adminPin) {
+            title.textContent = "🔐 تعيين رمز سري للمنظم (أول مرة)";
+            desc.textContent = "اختر رمزاً سرياً خاصاً بك وحدك لتأكيد الدفع وتعديل الإعدادات:";
+        } else {
+            title.textContent = "🔐 دخول المنظم (الكابتن)";
+            desc.textContent = "أدخل الرمز السري الخاص بك:";
+        }
+        document.getElementById('pinModal').classList.add('active');
+        document.getElementById('pinInput').focus();
+    }
+
+    function submitPin() {
+        const val = document.getElementById('pinInput').value.trim();
+        if (!val) return;
+
+        if (!state.adminPin) {
+            state.adminPin = val;
+            isAdmin = true;
+            pushToCloud();
+            closeModal('pinModal');
+            render();
+            showToast("تم حفظ الرمز السري وتفعيل وضع المنظم ✅");
+        } else if (val === state.adminPin) {
+            isAdmin = true;
+            closeModal('pinModal');
+            render();
+            showToast("أهلاً بك يا كابتن! تم تفعيل وضع المنظم");
+        } else {
+            alert("❌ الرمز السري غير صحيح!");
+        }
+    }
+
+    function openSettings() {
+        if (!isAdmin) return;
+        document.getElementById('setStadium').value = state.stadium;
+        document.getElementById('setTime').value = state.time;
+        document.getElementById('setPrice').value = state.price;
+        document.getElementById('setMax').value = state.maxPlayers;
+        document.getElementById('setVf').value = state.vfNumber;
+        document.getElementById('setDbUrl').value = state.dbUrl || "";
+        document.getElementById('setNewPin').value = "";
+        document.getElementById('settingsModal').classList.add('active');
+    }
+
+    function saveSettings() {
+        if (!isAdmin) return;
+        state.stadium = document.getElementById('setStadium').value.trim() || state.stadium;
+        state.time = document.getElementById('setTime').value.trim() || state.time;
+        state.price = parseInt(document.getElementById('setPrice').value) || 20;
+        state.maxPlayers = parseInt(document.getElementById('setMax').value) || 14;
+        state.vfNumber = document.getElementById('setVf').value.trim() || state.vfNumber;
+        state.dbUrl = document.getElementById('setDbUrl').value.trim();
+
+        const newPin = document.getElementById('setNewPin').value.trim();
+        if (newPin) state.adminPin = newPin;
+
+        closeModal('settingsModal');
+        render();
+        pushToCloud();
+        startSyncLoop();
+        showToast("تم حفظ الإعدادات بنجاح ✅");
+    }
+
+    function closeModal(id) {
+        document.getElementById(id).classList.remove('active');
+    }
+
+    function shareWhatsApp() {
+        let text = `⚽ *حجز كورة الصحاب* ⚽
+`;
+        text += `🏟️ الملعب: ${state.stadium}
+`;
+        text += `📅 الموعد: ${state.time}
+`;
+        text += `💰 القطة: ${state.price} جنيه
+`;
+        text += `📲 فودافون كاش: ${state.vfNumber}
+`;
+        text += `──────────────
+`;
+        text += `📋 *القائمة (${state.players.length}/${state.maxPlayers}):*
+`;
+
+        if (state.players.length === 0) {
+            text += `(القائمة فارغة حالياً)
+`;
+        } else {
+            state.players.forEach((p, i) => {
+                const icon = p.paid ? '🟢' : '🔴';
+                text += `${i + 1}. ${p.name} ${icon}
+`;
+            });
+        }
+        text += `
+🟢 = مؤكد الدفع | 🔴 = في الانتظار`;
+        window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    function generateTeams() {
+        if (state.players.length < 2) {
+            showToast("لازم يكون فيه لاعبين على الأقل للتقسيم!");
+            return;
+        }
+        const activePlayers = state.players.slice(0, state.maxPlayers);
+        const shuffled = [...activePlayers].sort(() => Math.random() - 0.5);
+        const mid = Math.ceil(shuffled.length / 2);
+        const red = shuffled.slice(0, mid);
+        const blue = shuffled.slice(mid);
+
+        document.getElementById('teamRedList').innerHTML = red.map((p, i) => `<li>${i + 1}. ${escapeHtml(p.name)}</li>`).join('');
+        document.getElementById('teamBlueList').innerHTML = blue.map((p, i) => `<li>${i + 1}. ${escapeHtml(p.name)}</li>`).join('');
+        document.getElementById('teamsModal').classList.add('active');
+    }
+
+    render();
+    startSyncLoop();
+</script>
+</body>
+</html>
